@@ -1,7 +1,7 @@
 namespace science_spline;
 
 import std;
-import .internal.core;
+import .internal.science_spline_core;
 
 struct SplineEval {
     ok:                bool = false,
@@ -45,7 +45,7 @@ fn fit_curve(xs: const f64[:], ys: const f64[:], x: f64) -> SplineEval {
         d[i] = 3.0 * ((ys[i + 1] - ys[i]) / h[i] - (ys[i] - ys[i - 1]) / h[i - 1]);
     }
     var m: f64[12] = [0.0; 12];
-    core::thomas_solve(a[..], b[..], c[..], d[..], m[..], n);
+    science_spline_core::thomas_solve(a[..], b[..], c[..], d[..], m[..], n);
 
     var seg: i64 = 0;
     for i in 0..(n - 1) {

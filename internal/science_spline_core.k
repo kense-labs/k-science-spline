@@ -1,4 +1,4 @@
-namespace core;
+namespace science_spline_core;
 
 import std;
 
