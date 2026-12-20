@@ -1,6 +1,6 @@
 package {
     name = "science_spline"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1622 K 样条拟合 (科学计算与智能 / 科学计算)"

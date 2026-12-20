@@ -17,5 +17,14 @@ fn main() {
     let ys2 = [0.0, 1.0, 4.0, 9.0];
     let r2 = science_spline::fit_curve(xs[..], ys2[..], 2.0);
     assert(r2.ok && abs(r2.value - 4.0) < 1.0e-12);
+
+    let nx = [0.0, 2.0, 2.0, 3.0];
+    let bad2 = science_spline::fit_curve(nx[..], ys[..], 1.0);
+    assert(!bad2.ok && bad2.rc == 2);
+    assert(science_spline::spline_diagnostic(0) == "ok");
+    assert(science_spline::spline_diagnostic(2) == "knots must be strictly increasing");
+    let bad3 = science_spline::fit_curve(xs[..], ys[..], 5.0);
+    assert(!bad3.ok && bad3.rc == 3);
+    assert(science_spline::spline_diagnostic(3) == "query point outside spline domain");
     print("E2E OK");
 }
